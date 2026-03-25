@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Français — L'Ours Accessoirisé</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: sans-serif; background: #fafafa; min-height: 100vh; display: flex; justify-content: center; padding: 2rem 1rem; }
+  #root { width: 100%; max-width: 680px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+
+var QUESTIONS=[
+  {type:"vocab",word:"court métrage",q:"Que désigne un « court métrage » ?",c:["Un roman de moins de 100 pages","Un film de courte durée (moins de 60 min)","Un court chemin de randonnée","Une pièce de théâtre brève"],a:1,f:"Un court métrage est un film dont la durée est généralement inférieure à 60 minutes."},
+  {type:"vocab",word:"cerne",q:"Quel est le sens de « cerne » ?",c:["Tache de rouille sur du métal","Marque sombre sous les yeux","Anneau décoratif en bois","Trou creusé dans la terre"],a:1,f:"Un cerne désigne la marque sombre qui apparaît sous les yeux, signe de fatigue."},
+  {type:"vocab",word:"gaspiller",q:"« Gaspiller » signifie…",c:["Économiser avec soin","Utiliser avec modération","Dépenser ou consommer sans utilité","Partager équitablement"],a:2,f:"Gaspiller, c'est utiliser ou consommer quelque chose inutilement, sans en tirer profit."},
+  {type:"vocab",word:"périmé",q:"Un produit alimentaire « périmé » est…",c:["Bio et naturel","Dépassé en termes de délai de consommation","Congelé depuis longtemps","Emballé sous vide"],a:1,f:"Périmé signifie que la date limite de consommation est dépassée."},
+  {type:"vocab",word:"entonnoir",q:"À quoi sert un entonnoir ?",c:["À mesurer la température","À couper des légumes finement","À verser un liquide dans un récipient étroit","À filtrer l'air"],a:2,f:"Un entonnoir est un ustensile en cône utilisé pour transvaser des liquides dans des récipients à petite ouverture."},
+  {type:"vocab",word:"palpable",q:"Une « amélioration palpable » est…",c:["Difficile à percevoir","Clairement perceptible, évidente","Liée au toucher uniquement","Invisible mais réelle"],a:1,f:"Palpable signifie clairement perceptible, presque qu'on peut le toucher. Au sens figuré : évident, manifeste."},
+  {type:"vocab",word:"décliner",q:"Lequel de ces sens appartient au verbe « décliner » ?",c:["Accepter avec enthousiasme","Refuser poliment une invitation","Monter en intensité","Accélérer brusquement"],a:1,f:"Décliner peut signifier : refuser (une offre), diminuer, ou énoncer des variations."},
+  {type:"vocab",word:"farfelu",q:"Une idée « farfelue » est…",c:["Très sérieuse et réfléchie","Originale mais absurde, extravagante","Simple et logique","Ancienne et traditionnelle"],a:1,f:"Farfelu qualifie quelque chose d'original, d'excentrique, à la limite du ridicule."},
+  {type:"vocab",word:"résolu",q:"Une personne « résolue » est…",c:["Indécise et hésitante","Fatiguée et démotivée","Déterminée et ferme dans ses décisions","Douce et conciliante"],a:2,f:"Résolu(e) signifie déterminé(e), décidé(e) à agir sans hésiter."},
+  {type:"vocab",word:"décalage",q:"Un « décalage horaire » désigne…",c:["Un retard de train","La différence d'heure entre deux fuseaux horaires","Un décalage dans un planning","Une pause imprévue"],a:1,f:"Le décalage horaire est la différence de temps entre deux régions du globe."},
+  {type:"vocab",word:"licenciement",q:"Un « licenciement » est…",c:["Une promotion au travail","L'embauche d'un nouvel employé","Le renvoi d'un salarié par son employeur","Une mutation vers un autre poste"],a:2,f:"Le licenciement est la rupture du contrat de travail à l'initiative de l'employeur."},
+  {type:"vocab",word:"mousse",q:"Lequel de ces sens n'appartient PAS au mot « mousse » ?",c:["Petites bulles sur un liquide","Jeune marin","Plante verte qui pousse sur les arbres","Outil de jardinage"],a:3,f:"Mousse : mousse au chocolat, jeune matelot, mousse végétale… mais pas un outil de jardinage !"},
+  {type:"vocab",word:"guichet",q:"On trouve un « guichet » principalement…",c:["Dans une forêt","À la banque, à la poste ou à la gare","Dans une cuisine","Sur un chantier"],a:1,f:"Un guichet est un comptoir derrière lequel travaille un employé (banque, poste, gare…)."},
+  {type:"vocab",word:"poêle",q:"Lequel de ces sens appartient au mot « poêle » ?",c:["Ustensile de cuisine et appareil de chauffage","Type de chapeau traditionnel","Outil de menuisier","Plante aquatique"],a:0,f:"Poêle (fém.) = ustensile de cuisine. Poêle (masc.) = appareil de chauffage. Deux sens, une orthographe !"},
+  {type:"vocab",word:"usine",q:"Une « usine » est…",c:["Un grand marché alimentaire","Un établissement industriel de fabrication","Une école technique","Un entrepôt de stockage"],a:1,f:"Une usine est un établissement où des machines et des ouvriers fabriquent des produits en grande quantité."},
+  {type:"expr",word:"à tête reposée",q:"Que signifie « réfléchir à tête reposée » ?",c:["Réfléchir allongé","Réfléchir sans stress, au calme","Réfléchir rapidement","Réfléchir avec d'autres personnes"],a:1,f:"À tête reposée signifie sans précipitation, calmement, quand on est détendu."},
+  {type:"expr",word:"rentrer dans sa coquille",q:"Quelqu'un qui « rentre dans sa coquille » …",c:["Revient chez lui après un voyage","S'isole, se referme sur lui-même","S'exprime librement en public","Change radicalement de personnalité"],a:1,f:"Rentrer dans sa coquille : se replier sur soi, éviter le contact, comme un escargot qui se cache."},
+  {type:"expr",word:"découvrir le pot aux roses",q:"« Découvrir le pot aux roses » signifie…",c:["Trouver un joli cadeau caché","Apprendre le jardinage","Révéler un secret ou une affaire cachée","Faire une découverte scientifique"],a:2,f:"Découvrir le pot aux roses, c'est mettre à jour une affaire secrète soigneusement cachée."},
+  {type:"expr",word:"éclairer la lanterne de quelqu'un",q:"Qu'est-ce qu'on fait quand on « éclaire la lanterne de quelqu'un » ?",c:["On lui offre un cadeau lumineux","On lui explique ce qu'il ne comprenait pas","On l'aide à rentrer chez lui le soir","On le met en colère"],a:1,f:"Éclairer la lanterne de quelqu'un = lui apporter une explication, lui faire comprendre ce qui était obscur."},
+  {type:"expr",word:"couper les cheveux en quatre",q:"Quelqu'un qui « coupe les cheveux en quatre » …",c:["A une coiffure très élaborée","Complique inutilement les choses","Résout les problèmes rapidement","Dit des mensonges élaborés"],a:1,f:"Couper les cheveux en quatre : entrer dans des détails excessifs, se perdre dans des subtilités sans importance."},
+  {type:"expr",word:"un coup d'épée dans l'eau",q:"Faire « un coup d'épée dans l'eau » signifie…",c:["Réussir un exploit difficile","Faire un effort totalement inutile","Résoudre un problème d'un seul geste","Se battre courageusement"],a:1,f:"Un coup d'épée dans l'eau : une action vaine qui ne produit aucun effet."},
+  {type:"expr",word:"broyer du noir",q:"Quelqu'un qui « broie du noir » …",c:["Travaille dans l'obscurité","Se plaint de manière excessive","Broie du café très fort","Se morfond, a des pensées très sombres"],a:3,f:"Broyer du noir : avoir des idées tristes et mélancoliques, se laisser aller à un état très pessimiste."},
+  {type:"expr",word:"avoir le cœur sur la main",q:"Une personne qui « a le cœur sur la main » est…",c:["Très amoureuse","Courageuse et combative","Généreuse, prête à donner et à aider","Émotive et pleure souvent"],a:2,f:"Avoir le cœur sur la main : être d'une grande générosité, toujours prêt à offrir son aide."},
+  {type:"expr",word:"avaler des couleuvres",q:"Quelqu'un qui « avale des couleuvres » …",c:["Mange des choses inattendues","Accepte des humiliations sans réagir","Ment sans arrêt","Parle beaucoup sans dire grand-chose"],a:1,f:"Avaler des couleuvres : subir des affronts ou des humiliations sans pouvoir se défendre."}
+];
+
+var ACC=[
+  {id:"hat_top",lbl:"🎩 Haut-de-forme",g:"hat"},
+  {id:"hat_beret",lbl:"🟣 Béret",g:"hat"},
+  {id:"hat_crown",lbl:"👑 Couronne",g:"hat"},
+  {id:"hat_santa",lbl:"🎅 Bonnet Noël",g:"hat"},
+  {id:"hat_flower",lbl:"🌸 Fleur",g:"hat"},
+  {id:"hat_cap",lbl:"🧢 Casquette",g:"hat"},
+  {id:"scarf_red",lbl:"🔴 Écharpe rouge",g:"scarf"},
+  {id:"scarf_blue",lbl:"🔵 Écharpe bleue",g:"scarf"},
+  {id:"scarf_rainbow",lbl:"🌈 Arc-en-ciel",g:"scarf"},
+  {id:"glasses_round",lbl:"👓 Lunettes rondes",g:"glasses"},
+  {id:"glasses_sun",lbl:"😎 Lunettes soleil",g:"glasses"},
+  {id:"bowtie",lbl:"🎀 Nœud papillon",g:"bowtie"},
+  {id:"bag",lbl:"👜 Sac à main",g:"hand"},
+  {id:"umbrella",lbl:"☂️ Parapluie fermé",g:"hand"},
+  {id:"book",lbl:"📚 Livre ouvert",g:"hand"},
+  {id:"heart_badge",lbl:"❤️ Badge cœur",g:"badge"},
+  {id:"rocket_badge",lbl:"🚀 Badge fusée",g:"badge"},
+  {id:"flower_badge",lbl:"🌼 Badge fleur",g:"badge"},
+  {id:"wings",lbl:"🪽 Ailes",g:"wings"},
+  {id:"cape",lbl:"🦸 Cape",g:"cape"},
+  {id:"monocle",lbl:"🧐 Monocle",g:"monocle"},
+  {id:"bow_hair",lbl:"🎀 Grand nœud",g:"bow"},
+  {id:"backpack",lbl:"🎒 Sac à dos",g:"back"},
+  {id:"magic_wand",lbl:"🪄 Baguette magique",g:"hand"}
+];
+
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+var questions=shuffle(QUESTIONS);
+var accOrder=shuffle(ACC.map(function(a){return a.id;}));
+var cur=0,score=0,answered=false;
+var unlocked=[],activeAcc={},newAccId=null,showBear=false;
+
+function getNextAcc(){
+  // next in the pre-shuffled order that isn't yet unlocked
+  for(var i=0;i<accOrder.length;i++){
+    if(unlocked.indexOf(accOrder[i])===-1) return accOrder[i];
+  }
+  return null;
+}
+
+function makeSVG(a){
+  var bc="#C8945A",bd="#A0723A",bl="#E8C49A",nc="#6B3A2A";
+  var hat=Object.keys(a).find(function(k){return k.indexOf("hat_")===0;});
+  var sc=Object.keys(a).find(function(k){return k.indexOf("scarf_")===0;});
+  var gl=Object.keys(a).find(function(k){return k.indexOf("glasses_")===0;});
+  var hnd=["bag","umbrella","book","magic_wand"].find(function(k){return a[k];});
+  var bdg=["heart_badge","rocket_badge","flower_badge"].find(function(k){return a[k];});
+  var o='<svg viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg" width="200" height="250">';
+  if(a.cape){o+='<ellipse cx="110" cy="210" rx="60" ry="55" fill="#CC2244" opacity=".9"/><rect x="75" y="160" width="70" height="90" rx="8" fill="#CC2244"/>';}
+  if(a.backpack){o+='<rect x="148" y="130" width="28" height="38" rx="6" fill="#5577AA"/><rect x="151" y="133" width="22" height="15" rx="3" fill="#6688BB"/><line x1="148" y1="135" x2="138" y2="145" stroke="#5577AA" stroke-width="3"/><line x1="148" y1="155" x2="138" y2="160" stroke="#5577AA" stroke-width="3"/>';}
+  if(a.wings){o+='<ellipse cx="68" cy="150" rx="28" ry="42" fill="#E8E0FF" opacity=".85" transform="rotate(-20 68 150)"/><ellipse cx="152" cy="150" rx="28" ry="42" fill="#E8E0FF" opacity=".85" transform="rotate(20 152 150)"/>';}
+  o+='<ellipse cx="110" cy="195" rx="52" ry="58" fill="'+bc+'"/>';
+  o+='<ellipse cx="110" cy="195" rx="32" ry="38" fill="'+bl+'" opacity=".7"/>';
+  o+='<ellipse cx="62" cy="185" rx="18" ry="28" fill="'+bc+'" transform="rotate(-15 62 185)"/>';
+  o+='<ellipse cx="158" cy="185" rx="18" ry="28" fill="'+bc+'" transform="rotate(15 158 185)"/>';
+  if(hnd==="bag"){o+='<rect x="36" y="208" width="24" height="20" rx="5" fill="#AA6633"/><path d="M41 208 Q48 199 55 208" stroke="#AA6633" stroke-width="3" fill="none"/><line x1="36" y1="214" x2="60" y2="214" stroke="#8B5220" stroke-width="1"/>';}
+  if(hnd==="umbrella"){o+='<line x1="50" y1="202" x2="50" y2="256" stroke="#334499" stroke-width="3.5" stroke-linecap="round"/><path d="M50 256 Q43 260 42 253" stroke="#334499" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="200" rx="5" ry="16" fill="#6677DD"/><ellipse cx="50" cy="199" rx="3" ry="14" fill="#AABBFF" opacity=".5"/><circle cx="50" cy="185" r="3.5" fill="#334499"/>';}
+  if(hnd==="book"){o+='<path d="M34 205 Q47 198 48 232 L34 232Z" fill="#C0392B"/><path d="M62 205 Q49 198 48 232 L62 232Z" fill="#E74C3C"/><path d="M34 205 Q48 200 62 205" stroke="#922B21" stroke-width="1.5" fill="none"/><line x1="48" y1="200" x2="48" y2="232" stroke="#922B21" stroke-width="1.5"/><line x1="37" y1="213" x2="46" y2="213" stroke="#F1948A" stroke-width="1" opacity=".8"/><line x1="37" y1="218" x2="46" y2="218" stroke="#F1948A" stroke-width="1" opacity=".8"/><line x1="37" y1="223" x2="46" y2="223" stroke="#F1948A" stroke-width="1" opacity=".8"/><line x1="50" y1="213" x2="59" y2="213" stroke="#FADBD8" stroke-width="1" opacity=".8"/><line x1="50" y1="218" x2="59" y2="218" stroke="#FADBD8" stroke-width="1" opacity=".8"/><line x1="50" y1="223" x2="59" y2="223" stroke="#FADBD8" stroke-width="1" opacity=".8"/>';}
+  if(hnd==="magic_wand"){o+='<line x1="56" y1="210" x2="35" y2="253" stroke="#5C3A1E" stroke-width="4.5" stroke-linecap="round"/><line x1="56" y1="210" x2="35" y2="253" stroke="#C8923A" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7"/><path d="M56 196 L57.8 202 L64 202 L59 206 L61 212 L56 208 L51 212 L53 206 L48 202 L54.2 202 Z" fill="#FFD700"/><circle cx="56" cy="204" r="3" fill="white" opacity=".85"/><circle cx="47" cy="224" r="2" fill="#FFD700" opacity=".7"/><circle cx="41" cy="238" r="1.5" fill="#FFD700" opacity=".5"/>';}
+  o+='<ellipse cx="88" cy="245" rx="18" ry="22" fill="'+bc+'"/><ellipse cx="132" cy="245" rx="18" ry="22" fill="'+bc+'"/>';
+  o+='<ellipse cx="88" cy="260" rx="20" ry="10" fill="'+bd+'" opacity=".5"/><ellipse cx="132" cy="260" rx="20" ry="10" fill="'+bd+'" opacity=".5"/>';
+  o+='<circle cx="110" cy="118" r="58" fill="'+bc+'"/>';
+  o+='<circle cx="68" cy="72" r="20" fill="'+bc+'"/><circle cx="68" cy="72" r="12" fill="'+bd+'" opacity=".4"/>';
+  o+='<circle cx="152" cy="72" r="20" fill="'+bc+'"/><circle cx="152" cy="72" r="12" fill="'+bd+'" opacity=".4"/>';
+  o+='<ellipse cx="110" cy="128" rx="32" ry="26" fill="'+bl+'" opacity=".7"/>';
+  o+='<circle cx="94" cy="110" r="7" fill="white"/><circle cx="126" cy="110" r="7" fill="white"/>';
+  o+='<circle cx="95" cy="111" r="4" fill="#222"/><circle cx="127" cy="111" r="4" fill="#222"/>';
+  o+='<circle cx="96" cy="109" r="1.5" fill="white"/><circle cx="128" cy="109" r="1.5" fill="white"/>';
+  if(a.monocle){o+='<circle cx="126" cy="111" r="10" fill="none" stroke="#AA8833" stroke-width="2"/><line x1="135" y1="118" x2="140" y2="126" stroke="#AA8833" stroke-width="1.5"/>';}
+  if(gl==="glasses_round"){o+='<circle cx="94" cy="111" r="11" fill="none" stroke="#555" stroke-width="2"/><circle cx="126" cy="111" r="11" fill="none" stroke="#555" stroke-width="2"/><line x1="105" y1="111" x2="115" y2="111" stroke="#555" stroke-width="2"/><line x1="73" y1="108" x2="83" y2="110" stroke="#555" stroke-width="2"/><line x1="137" y1="110" x2="147" y2="108" stroke="#555" stroke-width="2"/>';}
+  if(gl==="glasses_sun"){o+='<ellipse cx="94" cy="111" rx="13" ry="10" fill="#00000055"/><ellipse cx="126" cy="111" rx="13" ry="10" fill="#00000055"/><line x1="107" y1="111" x2="113" y2="111" stroke="#8B6914" stroke-width="2"/><line x1="71" y1="108" x2="81" y2="110" stroke="#8B6914" stroke-width="2"/><line x1="139" y1="110" x2="149" y2="108" stroke="#8B6914" stroke-width="2"/>';}
+  o+='<ellipse cx="110" cy="124" rx="11" ry="8" fill="'+nc+'"/>';
+  o+='<circle cx="107" cy="122" r="2" fill="white" opacity=".5"/>';
+  o+='<path d="M100 133 Q110 142 120 133" stroke="'+nc+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  if(a.bowtie){o+='<polygon points="95,163 110,170 95,177" fill="#DD2266"/><polygon points="125,163 110,170 125,177" fill="#DD2266"/><circle cx="110" cy="170" r="5" fill="#FF4499"/>';}
+  if(bdg==="heart_badge"){o+='<circle cx="130" cy="175" r="11" fill="#FF4466"/><path d="M125 173 Q126 168 130 172 Q134 168 135 173 Q135 178 130 182 Q125 178 125 173Z" fill="white"/>';}
+  if(bdg==="rocket_badge"){o+='<circle cx="130" cy="175" r="11" fill="#1A1A4E"/><ellipse cx="130" cy="170" rx="4" ry="7" fill="#CCDDFF"/><polygon points="126,177 134,177 133,182 127,182" fill="#CCDDFF"/><polygon points="126,177 123,180 126,180" fill="#FF8844"/><polygon points="134,177 137,180 134,180" fill="#FF8844"/><ellipse cx="130" cy="183" rx="3" ry="2" fill="#FF6622" opacity=".85"/><circle cx="130" cy="170" r="2" fill="#1A1A4E"/>';}
+  if(bdg==="flower_badge"){o+='<circle cx="130" cy="175" r="11" fill="#7B2D8B"/><ellipse cx="130" cy="169" rx="2.5" ry="4" fill="#FFB3D9"/><ellipse cx="130" cy="181" rx="2.5" ry="4" fill="#FFB3D9"/><ellipse cx="124" cy="175" rx="4" ry="2.5" fill="#FFB3D9"/><ellipse cx="136" cy="175" rx="4" ry="2.5" fill="#FFB3D9"/><ellipse cx="125.5" cy="170.5" rx="2.5" ry="4" fill="#FFB3D9" transform="rotate(-45 125.5 170.5)"/><ellipse cx="134.5" cy="170.5" rx="2.5" ry="4" fill="#FFB3D9" transform="rotate(45 134.5 170.5)"/><ellipse cx="125.5" cy="179.5" rx="2.5" ry="4" fill="#FFB3D9" transform="rotate(45 125.5 179.5)"/><ellipse cx="134.5" cy="179.5" rx="2.5" ry="4" fill="#FFB3D9" transform="rotate(-45 134.5 179.5)"/><circle cx="130" cy="175" r="3.5" fill="#FFE066"/>';}
+  if(sc==="scarf_red"){o+='<ellipse cx="110" cy="158" rx="45" ry="10" fill="#CC2222"/><rect x="100" y="158" width="18" height="28" rx="4" fill="#CC2222"/>';}
+  if(sc==="scarf_blue"){o+='<ellipse cx="110" cy="158" rx="45" ry="10" fill="#2244CC"/><rect x="100" y="158" width="18" height="28" rx="4" fill="#2244CC"/>';}
+  if(sc==="scarf_rainbow"){o+='<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FF4444"/><stop offset="33%" stop-color="#44AA44"/><stop offset="66%" stop-color="#4444FF"/><stop offset="100%" stop-color="#AA44FF"/></linearGradient></defs><ellipse cx="110" cy="158" rx="45" ry="10" fill="url(#rg)"/><rect x="100" y="158" width="18" height="28" rx="4" fill="#FF6699"/>';}
+  if(hat==="hat_top"){o+='<rect x="82" y="50" width="56" height="42" rx="4" fill="#222"/><rect x="70" y="88" width="80" height="10" rx="3" fill="#333"/>';}
+  if(hat==="hat_beret"){o+='<ellipse cx="110" cy="65" rx="46" ry="18" fill="#7F77DD"/><ellipse cx="118" cy="58" rx="40" ry="14" fill="#9988EE"/>';}
+  if(hat==="hat_crown"){o+='<polygon points="76,78 88,55 100,72 110,50 120,72 132,55 144,78" fill="#FFD700" stroke="#E5A000" stroke-width="1.5"/><rect x="76" y="78" width="68" height="14" rx="3" fill="#FFD700" stroke="#E5A000" stroke-width="1"/>';}
+  if(hat==="hat_santa"){o+='<ellipse cx="110" cy="82" rx="50" ry="12" fill="white"/><path d="M80 80 Q95 30 130 20 Q138 60 150 75 Q130 78 110 80 Q95 80 80 80Z" fill="#CC2222"/><circle cx="132" cy="20" r="8" fill="white"/>';}
+  if(hat==="hat_flower"){o+='<circle cx="110" cy="65" r="10" fill="#FF9900"/><circle cx="96" cy="60" r="9" fill="#FF4499"/><circle cx="124" cy="60" r="9" fill="#FF4499"/><circle cx="100" cy="75" r="9" fill="#FF66AA"/><circle cx="120" cy="75" r="9" fill="#FF66AA"/>';}
+  if(hat==="hat_cap"){o+='<ellipse cx="112" cy="74" rx="48" ry="14" fill="#4477CC"/><ellipse cx="105" cy="70" rx="38" ry="22" fill="#5588DD"/><ellipse cx="145" cy="78" rx="22" ry="8" fill="#3366BB" transform="rotate(10 145 78)"/>';}
+  if(a.bow_hair){o+='<polygon points="88,65 110,75 88,85" fill="#FF66AA"/><polygon points="132,65 110,75 132,85" fill="#FF66AA"/><circle cx="110" cy="75" r="7" fill="#FF88BB"/>';}
+  o+='</svg>';
+  return o;
+}
+
+function S(id){return document.getElementById(id);}
+function esc(s){return s.replace(/'/g,"\\'");}
+
+function render(){
+  var root=S("root");
+  if(showBear){renderBear(root);return;}
+  if(cur>=questions.length){renderScore(root);return;}
+  var q=questions[cur];
+  var pct=Math.round(cur/questions.length*100);
+  var badge=q.type==="vocab"
+    ?'<span style="display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;background:#EEEDFE;color:#3C3489;margin-bottom:12px">Vocabulaire</span>'
+    :'<span style="display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;background:#E1F5EE;color:#085041;margin-bottom:12px">Expression</span>';
+  var choices=q.c.map(function(c,i){
+    return '<button id="ch'+i+'" onclick="pick('+i+')" style="display:block;width:100%;text-align:left;padding:13px 16px;margin-bottom:8px;border-radius:12px;border:0.5px solid #ccc;background:white;font-size:14px;cursor:pointer;line-height:1.4">'+c+'</button>';
+  }).join("");
+  root.innerHTML=
+    '<div style="height:4px;background:#eee;border-radius:2px;margin-bottom:16px"><div style="height:4px;background:#7F77DD;border-radius:2px;width:'+pct+'%"></div></div>'+
+    '<div style="font-size:12px;color:#888;margin-bottom:6px">Question '+(cur+1)+' / '+questions.length+'</div>'+
+    badge+
+    '<p style="font-size:16px;font-weight:500;margin-bottom:16px;line-height:1.5">'+q.q+'</p>'+
+    '<div id="choices">'+choices+'</div>'+
+    '<div id="fb"></div>'+
+    '<div id="nxt" style="display:none;margin-top:14px"><button onclick="nextStep()" style="padding:10px 22px;border:0.5px solid #ccc;border-radius:8px;background:white;font-size:14px;cursor:pointer" id="nxtbtn">Continuer →</button></div>';
+  answered=false;
+}
+
+function pick(idx){
+  if(answered)return;
+  answered=true;
+  var q=questions[cur];
+  for(var i=0;i<q.c.length;i++){
+    var b=S("ch"+i);
+    b.disabled=true;
+    if(i===q.a){b.style.background="#EAF3DE";b.style.borderColor="#3B6D11";b.style.color="#27500A";}
+    else if(i===idx){b.style.background="#FCEBEB";b.style.borderColor="#A32D2D";b.style.color="#791F1F";}
+  }
+  var correct=idx===q.a;
+  if(correct){
+    score++;
+    newAccId=getNextAcc();
+    if(newAccId) unlocked.push(newAccId);
+    S("fb").innerHTML='<div style="margin-top:12px;padding:12px 16px;border-radius:8px;background:#EAF3DE;color:#27500A;font-size:13px;line-height:1.5">✓ Correct ! '+q.f+'</div>';
+    S("nxtbtn").textContent="Accessoiriser mon ours 🐻 →";
+  } else {
+    newAccId=null;
+    S("fb").innerHTML='<div style="margin-top:12px;padding:12px 16px;border-radius:8px;background:#FCEBEB;color:#791F1F;font-size:13px;line-height:1.5">✗ Pas tout à fait. '+q.f+'</div>';
+    S("nxtbtn").textContent=cur+1<questions.length?"Question suivante →":"Voir mon score →";
+  }
+  S("nxt").style.display="block";
+}
+
+function nextStep(){
+  cur++;
+  showBear=newAccId!==null;
+  render();
+}
+
+function makeChips(suffix){
+  return ACC.map(function(a){
+    var on=activeAcc[a.id];
+    var inU=unlocked.indexOf(a.id)>=0;
+    var isNew=newAccId===a.id;
+    var bg=on?"#7F77DD":(inU?(isNew?"#C8F0C8":"#EEEDFE"):"#F0F0F0");
+    var co=on?"white":(inU?(isNew?"#1A6B1A":"#3C3489"):"#aaa");
+    var bd=on?"#7F77DD":(inU?(isNew?"#3B6D11":"#AFA9EC"):"#ddd");
+    var fn=suffix==="fin"?"togAccFin":"togAcc";
+    return '<button '+(inU?'onclick="'+fn+'(\''+esc(a.id)+'\')"':'')+' style="padding:5px 11px;border-radius:99px;font-size:11px;border:1.5px solid '+bd+';background:'+bg+';color:'+co+';cursor:'+(inU?"pointer":"default")+';margin:2px">'+a.lbl+'</button>';
+  }).join(" ");
+}
+
+function renderBear(root){
+  var accObj=ACC.find(function(x){return x.id===newAccId;});
+  var name=accObj?accObj.lbl:"";
+  root.innerHTML=
+    '<div style="text-align:center">'
+    +'<div style="font-size:15px;font-weight:500;margin-bottom:4px">🎉 Bonne réponse ! +1 accessoire</div>'
+    +'<div style="font-size:12px;color:#888;margin-bottom:14px">Débloqué : '+name+'</div>'
+    +'<div id="bsvg" style="display:inline-block;margin-bottom:12px">'+makeSVG(activeAcc)+'</div>'
+    +'<div id="chips" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:16px">'+makeChips("")+'</div>'
+    +'<button onclick="continu()" style="padding:10px 24px;border:0.5px solid #ccc;border-radius:8px;background:white;font-size:14px;cursor:pointer">'+(cur<questions.length?"Continuer le quiz →":"Voir mon score →")+'</button>'
+    +'</div>';
+}
+
+function togAcc(id){
+  var a=ACC.find(function(x){return x.id===id;});
+  if(!a)return;
+  if(activeAcc[id]){delete activeAcc[id];}
+  else{
+    if(a.g!=="hand"){Object.keys(activeAcc).forEach(function(k){var e=ACC.find(function(x){return x.id===k;});if(e&&e.g===a.g)delete activeAcc[k];});}
+    activeAcc[id]=1;
+  }
+  S("bsvg").innerHTML=makeSVG(activeAcc);
+  S("chips").innerHTML=makeChips("");
+}
+
+function continu(){showBear=false;newAccId=null;render();}
+
+function renderScore(root){
+  var pct=Math.round(score/questions.length*100);
+  var msg=pct>=90?"Excellent ! Votre français est remarquable.":pct>=70?"Très bien ! Encore quelques expressions à peaufiner.":pct>=50?"Pas mal ! Continuez à pratiquer.":"Courage ! Relisez le vocabulaire et retentez le quiz.";
+  root.innerHTML=
+    '<div style="text-align:center">'
+    +'<div id="bsvg_fin" style="display:inline-block;margin-bottom:12px">'+makeSVG(activeAcc)+'</div>'
+    +'<div id="chips_fin" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:20px">'+makeChips("fin")+'</div>'
+    +'<div style="font-size:48px;font-weight:500;color:#7F77DD">'+score+'/'+questions.length+'</div>'
+    +'<div style="font-size:14px;color:#888;margin-bottom:8px">'+pct+'% · '+unlocked.length+' accessoire'+(unlocked.length>1?'s':'')+' débloqué'+(unlocked.length>1?'s':'')+'</div>'
+    +'<p style="font-size:15px;margin-bottom:20px">'+msg+'</p>'
+    +'<button onclick="restart()" style="padding:11px 28px;border:0.5px solid #ccc;border-radius:8px;background:white;font-size:14px;cursor:pointer">Recommencer</button>'
+    +'</div>';
+}
+
+function togAccFin(id){
+  var a=ACC.find(function(x){return x.id===id;});
+  if(!a)return;
+  if(activeAcc[id]){delete activeAcc[id];}
+  else{
+    if(a.g!=="hand"){Object.keys(activeAcc).forEach(function(k){var e=ACC.find(function(x){return x.id===k;});if(e&&e.g===a.g)delete activeAcc[k];});}
+    activeAcc[id]=1;
+  }
+  S("bsvg_fin").innerHTML=makeSVG(activeAcc);
+  S("chips_fin").innerHTML=makeChips("fin");
+}
+
+function restart(){
+  questions=shuffle(QUESTIONS);
+  accOrder=shuffle(ACC.map(function(a){return a.id;}));
+  cur=0;score=0;answered=false;
+  unlocked=[];activeAcc={};newAccId=null;showBear=false;
+  render();
+}
+
+window.pick=pick;
+window.nextStep=nextStep;
+window.togAcc=togAcc;
+window.togAccFin=togAccFin;
+window.continu=continu;
+window.restart=restart;
+
+render();
+})();
+</script>
+</body>
+</html>
